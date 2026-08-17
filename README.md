@@ -42,9 +42,13 @@ flowchart LR
 
 ## Quickstart
 
+**Prerequisites:** Docker + Docker Compose (or, for the no-Docker lane below, Python 3.10+ and a Postgres/pgvector container).
+
 ```bash
 docker compose up --build
 ```
+
+The default `extractive` backend needs no API key and no model download — the demo runs offline out of the box. The optional sentence-transformers embedding backend downloads a ~90 MB model on first ingest (see below).
 
 Then seed the index and ask a question:
 
@@ -83,6 +87,7 @@ If Ollama is unreachable the API degrades gracefully back to extractive mode —
 ## Without Docker
 
 ```bash
+cp .env.example .env                          # DB connection + backend settings
 pip install -e ".[dev]"
 docker run -d -p 5432:5432 -e POSTGRES_DB=clinical_rag -e POSTGRES_USER=rag \
   -e POSTGRES_PASSWORD=rag pgvector/pgvector:pg16
